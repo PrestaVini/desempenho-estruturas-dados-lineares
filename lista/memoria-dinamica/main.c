@@ -4,7 +4,6 @@
 #include <math.h>
 #include "lista.h"
 
-// Le um inteiro com seguranca: se digitarem letra, pede de novo.
 int lerInteiro() {
 	int n, c;
 	while (scanf("%d", &n) != 1) {
@@ -31,7 +30,8 @@ int lerQuantidade() {
 int main(int argc, char *argv[]) {
 	double start, finish, elapsed;
 	int quantidade;
-	int opcao, p, posicao, indice, i;
+	int opcao, p, posicao, indice, i, qtd;
+	static int digitados[TAM_MAX];
 
 	srand(time(NULL));
 	quantidade = lerQuantidade();
@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
 		printf("\n4. Inicializar lista");
 		printf("\n5. Sair");
 		printf("\n-- Operacoes extras da lista --");
-		printf("\n6. Inserir um elemento em uma posicao");
+		printf("\n6. Inserir um elemento digitado em uma posicao");
 		printf("\n7. Remover um elemento de uma posicao");
 		printf("\n8. Buscar um valor");
 		printf("\n9. Mudar quantidade de elementos");
@@ -56,12 +56,19 @@ int main(int argc, char *argv[]) {
 		switch(opcao) {
 			case 1:
 				limparTela();
-				inicializar();
+				for (i = 0; i < quantidade; i++) {
+					printf("Elemento %d de %d: ", i + 1, quantidade);
+					digitados[i] = lerInteiro();
+				}
+				limparTela();
 				start = (double) clock();
 				for (i = 0; i < quantidade; i++) {
-					p = obterDado();
-					inserirFim(p);
-					exibirDado(p);
+					if (inserirFim(digitados[i])) {
+						exibirDado(digitados[i]);
+					} else {
+						printf("\nNao foi possivel inserir (lista cheia).");
+						break;
+					}
 				}
 				finish = (double) clock();
 				elapsed = finish - start;
@@ -69,13 +76,17 @@ int main(int argc, char *argv[]) {
 				break;
 			case 2:
 				limparTela();
-				inicializar();
-				for (i = 0; i < quantidade; i++) {
-					inserirFim(obterDado());
+				if (verificarVazia()) {
+					printf("A lista esta vazia!");
+					break;
+				}
+				qtd = quantidade;
+				if (qtd > tamanho()) {
+					qtd = tamanho();
 				}
 				start = (double) clock();
-				for (i = 0; i < quantidade; i++) {
-					removerPosicao(0, &p);
+				for (i = 0; i < qtd; i++) {
+					removerPosicao(posicaoAleatoria(tamanho() - 1), &p);
 					exibirDado(p);
 				}
 				finish = (double) clock();
@@ -84,10 +95,6 @@ int main(int argc, char *argv[]) {
 				break;
 			case 3:
 				limparTela();
-				inicializar();
-				for (i = 0; i < quantidade; i++) {
-					inserirFim(obterDado());
-				}
 				start = (double) clock();
 				imprimir();
 				finish = (double) clock();
@@ -100,14 +107,15 @@ int main(int argc, char *argv[]) {
 				break;
 			case 5:
 				limparTela();
-				inicializar(); // libera os nos antes de encerrar
+				inicializar();
 				printf("Encerrando o programa...");
 				break;
 			case 6:
 				limparTela();
+				printf("Digite o elemento a inserir: ");
+				p = lerInteiro();
 				printf("Posicao para inserir (0 a %d): ", tamanho());
 				posicao = lerInteiro();
-				p = obterDado();
 				if (inserirPosicao(p, posicao)) {
 					printf("\nElemento %d inserido na posicao %d.", p, posicao);
 				} else {

@@ -30,7 +30,6 @@ int tamanho() {
 	return l.fim + 1;
 }
 
-// Insere no final da lista. Retorna 1 se inseriu e 0 se nao coube.
 int inserirFim(int numero) {
 	if (!verificarCheia()) {
 		l.fim++;
@@ -41,8 +40,6 @@ int inserirFim(int numero) {
 	}
 }
 
-// Insere em qualquer posicao de 0 ate tamanho().
-// Os elementos da posicao em diante sao deslocados para a direita.
 int inserirPosicao(int numero, int posicao) {
 	int i;
 	if (verificarCheia() || posicao < 0 || posicao > tamanho()) {
@@ -56,8 +53,6 @@ int inserirPosicao(int numero, int posicao) {
 	return 1;
 }
 
-// Remove o elemento da posicao e devolve o valor por ponteiro.
-// Os elementos seguintes sao deslocados para a esquerda.
 int removerPosicao(int posicao, int *valor) {
 	int i;
 	if (verificarVazia() || posicao < 0 || posicao > l.fim) {
@@ -71,7 +66,6 @@ int removerPosicao(int posicao, int *valor) {
 	return 1;
 }
 
-// Busca sequencial. Retorna a posicao do primeiro encontrado ou -1.
 int buscar(int numero) {
 	int i;
 	for (i = 0; i <= l.fim; i++) {
@@ -83,21 +77,19 @@ int buscar(int numero) {
 }
 
 void imprimir() {
+	int i;
 	if (!verificarVazia()) {
-		printf("\n\nValores: \n");
-		for (int i = 0; i <= l.fim; i++) {
-			printf("\n%d\n", l.vetor[i]);
-		}
-		printf("\n\nEnderecos: \n");
-		for (int i = 0; i <= l.fim; i++) {
-			printf("\n%d\n", i);
+		printf("\n");
+		for (i = 0; i <= l.fim; i++) {
+			if (i > 0) {
+				printf(" ");
+			}
+			printf("%d", l.vetor[i]);
 		}
 	} else {
 		printf("A lista esta vazia!");
 	}
 }
-
-//Funcoes para o relatorio
 
 void limparTela() {
 	printf("\033[2J\033[H");
@@ -109,6 +101,11 @@ int numeroAleatorio(int low, int high) {
 	d = (double) rand () / ((double) TAM_MAX + 1);
 	k = d * (high - low + 1);
 	return low + k;
+}
+
+int posicaoAleatoria(int limite) {
+	long long r = (long long) rand() * ((long long) RAND_MAX + 1) + rand();
+	return (int) (r % ((long long) limite + 1));
 }
 
 int obterDado() {

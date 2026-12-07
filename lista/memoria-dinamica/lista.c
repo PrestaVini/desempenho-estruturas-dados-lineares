@@ -6,7 +6,6 @@
 
 Lista l;
 
-// Libera todos os nos (se houver) e deixa a lista vazia.
 void inicializar() {
 	No *atual = l.inicio;
 	No *proximo;
@@ -32,7 +31,6 @@ int tamanho() {
 	return l.quantidade;
 }
 
-// Insere no final da lista. Retorna 1 se inseriu e 0 se faltou memoria.
 int inserirFim(int numero) {
 	No *novo = (No *) malloc(sizeof(No));
 	if (novo == NULL) {
@@ -50,8 +48,6 @@ int inserirFim(int numero) {
 	return 1;
 }
 
-// Insere em qualquer posicao de 0 ate tamanho().
-// Nenhum elemento e deslocado: so os ponteiros sao religados.
 int inserirPosicao(int numero, int posicao) {
 	No *novo, *anterior;
 	int i;
@@ -81,7 +77,6 @@ int inserirPosicao(int numero, int posicao) {
 	return 1;
 }
 
-// Remove o elemento da posicao e devolve o valor por ponteiro.
 int removerPosicao(int posicao, int *valor) {
 	No *removido, *anterior;
 	int i;
@@ -111,7 +106,6 @@ int removerPosicao(int posicao, int *valor) {
 	return 1;
 }
 
-// Busca sequencial. Retorna a posicao do primeiro encontrado ou -1.
 int buscar(int numero) {
 	No *atual = l.inicio;
 	int i = 0;
@@ -128,20 +122,17 @@ int buscar(int numero) {
 void imprimir() {
 	No *atual;
 	if (!verificarVazia()) {
-		printf("\n\nValores: \n");
+		printf("\n");
 		for (atual = l.inicio; atual != NULL; atual = atual->proximo) {
-			printf("\n%d\n", atual->valor);
-		}
-		printf("\n\nEnderecos: \n");
-		for (int i = 0; i < l.quantidade; i++) {
-			printf("\n%d\n", i);
+			if (atual != l.inicio) {
+				printf(" ");
+			}
+			printf("%d", atual->valor);
 		}
 	} else {
 		printf("A lista esta vazia!");
 	}
 }
-
-//Funcoes para o relatorio
 
 void limparTela() {
 	printf("\033[2J\033[H");
@@ -153,6 +144,11 @@ int numeroAleatorio(int low, int high) {
 	d = (double) rand () / ((double) TAM_MAX + 1);
 	k = d * (high - low + 1);
 	return low + k;
+}
+
+int posicaoAleatoria(int limite) {
+	long long r = (long long) rand() * ((long long) RAND_MAX + 1) + rand();
+	return (int) (r % ((long long) limite + 1));
 }
 
 int obterDado() {

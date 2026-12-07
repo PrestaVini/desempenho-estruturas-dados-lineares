@@ -18,11 +18,10 @@ int removerPosicao(int posicao, int *valor);
 int buscar(int numero);
 void imprimir();
 
-//Funcoes para o relatorio
-
 void limparTela();
 int numeroAleatorio(int low, int high);
 int obterDado();
+int posicaoAleatoria(int limite);
 void exibirDado(int p);
 
 #endif
